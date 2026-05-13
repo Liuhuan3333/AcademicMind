@@ -1,0 +1,244 @@
+[
+  {
+    "id": 1,
+    "category": "factual",
+    "question": "What year was the BERT model published?",
+    "expected_keywords": ["2018", "2019"],
+    "difficulty": "easy",
+    "source_paper": "BERT"
+  },
+  {
+    "id": 2,
+    "category": "factual",
+    "question": "Who are the authors of the Transformer paper?",
+    "expected_keywords": ["Vaswani", "Shazeer", "Parmar"],
+    "difficulty": "easy",
+    "source_paper": "Attention Is All You Need"
+  },
+  {
+    "id": 3,
+    "category": "factual",
+    "question": "What is the size of the BERT-LARGE model?",
+    "expected_keywords": ["340M", "340 million", "340M parameters"],
+    "difficulty": "easy",
+    "source_paper": "BERT"
+  },
+  {
+    "id": 4,
+    "category": "factual",
+    "question": "How many attention heads does the Transformer base model use?",
+    "expected_keywords": ["8"],
+    "difficulty": "easy",
+    "source_paper": "Attention Is All You Need"
+  },
+  {
+    "id": 5,
+    "category": "factual",
+    "question": "What dataset was used to pretrain BERT?",
+    "expected_keywords": ["BooksCorpus", "Wikipedia", "English Wikipedia"],
+    "difficulty": "easy",
+    "source_paper": "BERT"
+  },
+  {
+    "id": 6,
+    "category": "factual",
+    "question": "What is the dimension of the Transformer base model?",
+    "expected_keywords": ["512", "d_model"],
+    "difficulty": "easy",
+    "source_paper": "Attention Is All You Need"
+  },
+  {
+    "id": 7,
+    "category": "factual",
+    "question": "What are the two pretraining tasks used in BERT?",
+    "expected_keywords": ["masked language model", "next sentence prediction", "MLM", "NSP"],
+    "difficulty": "easy",
+    "source_paper": "BERT"
+  },
+  {
+    "id": 8,
+    "category": "factual",
+    "question": "What activation function is used in the Transformer feed-forward layers?",
+    "expected_keywords": ["ReLU"],
+    "difficulty": "easy",
+    "source_paper": "Attention Is All You Need"
+  },
+  {
+    "id": 9,
+    "category": "factual",
+    "question": "What does ReAct stand for?",
+    "expected_keywords": ["Reasoning", "Acting"],
+    "difficulty": "easy",
+    "source_paper": "ReAct"
+  },
+  {
+    "id": 10,
+    "category": "factual",
+    "question": "What is the learning rate used for BERT base pretraining?",
+    "expected_keywords": ["1e-4", "2e-5", "3e-5", "5e-5"],
+    "difficulty": "medium",
+    "source_paper": "BERT"
+  },
+
+  {
+    "id": 11,
+    "category": "relational",
+    "question": "What is the relationship between ReAct and Chain-of-Thought prompting?",
+    "expected_keywords": ["CoT", "reasoning", "acting", "extension", "augment"],
+    "difficulty": "medium",
+    "source_paper": "ReAct"
+  },
+  {
+    "id": 12,
+    "category": "relational",
+    "question": "How does multi-head attention relate to scaled dot-product attention?",
+    "expected_keywords": ["parallel", "multiple", "concatenate", "linear projection"],
+    "difficulty": "medium",
+    "source_paper": "Attention Is All You Need"
+  },
+  {
+    "id": 13,
+    "category": "relational",
+    "question": "What is the relationship between BERT and ELMo?",
+    "expected_keywords": ["bidirectional", "pre-training", "contextualized", "improvement"],
+    "difficulty": "medium",
+    "source_paper": "BERT"
+  },
+  {
+    "id": 14,
+    "category": "relational",
+    "question": "How does the encoder-decoder structure in Transformer relate to BERT and GPT?",
+    "expected_keywords": ["encoder", "decoder", "BERT uses encoder", "GPT uses decoder"],
+    "difficulty": "medium",
+    "source_paper": "Attention Is All You Need"
+  },
+  {
+    "id": 15,
+    "category": "relational",
+    "question": "What is the relationship between ReAct and Action-Only prompting?",
+    "expected_keywords": ["reasoning", "acting", "thought", "action"],
+    "difficulty": "medium",
+    "source_paper": "ReAct"
+  },
+  {
+    "id": 16,
+    "category": "relational",
+    "question": "How does the self-attention mechanism relate to recurrent layers?",
+    "expected_keywords": ["replace", "parallel", "sequential", "no recurrence"],
+    "difficulty": "medium",
+    "source_paper": "Attention Is All You Need"
+  },
+  {
+    "id": 17,
+    "category": "relational",
+    "question": "What is the relationship between BERT's masked language model and the Transformer encoder?",
+    "expected_keywords": ["mask", "encoder", "bidirectional", "pre-training"],
+    "difficulty": "medium",
+    "source_paper": "BERT"
+  },
+  {
+    "id": 18,
+    "category": "relational",
+    "question": "How does positional encoding relate to the self-attention mechanism?",
+    "expected_keywords": ["position", "sequence order", "without position", "inject"],
+    "difficulty": "medium",
+    "source_paper": "Attention Is All You Need"
+  },
+  {
+    "id": 19,
+    "category": "relational",
+    "question": "What is the relationship between ReAct and Few-Shot prompting?",
+    "expected_keywords": ["few-shot", "demonstrations", "examples", "prompt"],
+    "difficulty": "medium",
+    "source_paper": "ReAct"
+  },
+  {
+    "id": 20,
+    "category": "relational",
+    "question": "How does the Next Sentence Prediction task relate to sentence pair tasks?",
+    "expected_keywords": ["sentence pair", "relationship", "classification", "NSP"],
+    "difficulty": "medium",
+    "source_paper": "BERT"
+  },
+
+  {
+    "id": 21,
+    "category": "comprehensive",
+    "question": "Compare the Transformer architecture with previous recurrent and convolutional approaches for sequence modeling.",
+    "expected_keywords": ["parallel", "sequential", "long-range", "RNN", "CNN"],
+    "difficulty": "hard",
+    "source_paper": "Attention Is All You Need"
+  },
+  {
+    "id": 22,
+    "category": "comprehensive",
+    "question": "Compare BERT with previous language representation models and explain its key innovations.",
+    "expected_keywords": ["bidirectional", "ELMo", "GPT", "fine-tuning", "pre-training"],
+    "difficulty": "hard",
+    "source_paper": "BERT"
+  },
+  {
+    "id": 23,
+    "category": "comprehensive",
+    "question": "Compare the ReAct framework with reasoning-only and acting-only approaches.",
+    "expected_keywords": ["reasoning", "acting", "CoT", "action-only", "synergy"],
+    "difficulty": "hard",
+    "source_paper": "ReAct"
+  },
+  {
+    "id": 24,
+    "category": "comprehensive",
+    "question": "How has the attention mechanism evolved from the original Transformer to models like BERT?",
+    "expected_keywords": ["self-attention", "cross-attention", "masked", "encoder"],
+    "difficulty": "hard",
+    "source_paper": "Attention Is All You Need"
+  },
+  {
+    "id": 25,
+    "category": "comprehensive",
+    "question": "What are the practical applications of combining reasoning and acting as demonstrated in the ReAct paper?",
+    "expected_keywords": ["knowledge base", "question answering", "Wikipedia", "HotpotQA"],
+    "difficulty": "hard",
+    "source_paper": "ReAct"
+  },
+  {
+    "id": 26,
+    "category": "comprehensive",
+    "question": "Explain how the Transformer's self-attention mechanism enables modeling of long-range dependencies.",
+    "expected_keywords": ["constant", "path length", "attention weight", "distance"],
+    "difficulty": "hard",
+    "source_paper": "Attention Is All You Need"
+  },
+  {
+    "id": 27,
+    "category": "comprehensive",
+    "question": "How does BERT's approach to pre-training and fine-tuning compare to feature-based approaches?",
+    "expected_keywords": ["fine-tuning", "feature-based", "ELMo", "task-specific", "end-to-end"],
+    "difficulty": "hard",
+    "source_paper": "BERT"
+  },
+  {
+    "id": 28,
+    "category": "comprehensive",
+    "question": "Analyze the trade-offs between using LLMs for reasoning versus acting based on the ReAct framework.",
+    "expected_keywords": ["hallucination", "error propagation", "grounding", "factuality"],
+    "difficulty": "hard",
+    "source_paper": "ReAct"
+  },
+  {
+    "id": 29,
+    "category": "comprehensive",
+    "question": "Compare the scalability advantages of the Transformer architecture over RNN-based models.",
+    "expected_keywords": ["parallel", "training time", "sequential", "GPU", "computation"],
+    "difficulty": "hard",
+    "source_paper": "Attention Is All You Need"
+  },
+  {
+    "id": 30,
+    "category": "comprehensive",
+    "question": "How do the three papers together represent the evolution from architecture design to reasoning capabilities in NLP?",
+    "expected_keywords": ["Transformer", "BERT", "ReAct", "architecture", "pre-training", "reasoning"],
+    "difficulty": "hard",
+    "source_paper": "All"
+  }
+]

@@ -1,0 +1,127 @@
+# ============================================================
+# AcademicMind CI/CD
+#
+# 触发条件:
+#   - push 到 main 分支
+#   - PR 到 main 分支
+# ============================================================
+
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  # ── 代码质量检查 ────────────────────────────────────────
+  lint:
+    name: Lint & Type Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Install dependencies
+        run: |
+          pip install --upgrade pip
+          pip install ruff pyright
+
+      - name: Ruff Lint
+        run: ruff check academic_mind/ scripts/ --output-format=github
+        continue-on-error: true
+
+      - name: Ruff Format Check
+        run: ruff format --check academic_mind/ scripts/
+        continue-on-error: true
+
+  # ── 导入验证 ────────────────────────────────────────────
+  import-check:
+    name: Import Verification
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Install dependencies
+        run: |
+          pip install --upgrade pip
+          # 安装非GPU依赖（lightrag/ollama需要特殊处理）
+          pip install pyyaml numpy pandas matplotlib networkx gradio
+
+      - name: Check imports
+        run: |
+          python -c "
+          import sys
+          sys.path.insert(0, '.')
+          # 验证核心模块可以导入（不含GPU依赖）
+          try:
+              from academic_mind.config import config
+              print(f'✅ config: LLM={config.llm_model}')
+          except Exception as e:
+              print(f'⚠️ config: {e}')
+          try:
+              from academic_mind.ingest.parser import parse_pdf
+              print('✅ ingest.parser')
+          except Exception as e:
+              print(f'⚠️ ingest.parser: {e}')
+          try:
+              from academic_mind.ingest.cleaner import clean_text
+              print('✅ ingest.cleaner')
+          except Exception as e:
+              print(f'⚠️ ingest.cleaner: {e}')
+          try:
+              from academic_mind.evaluation.metrics import compute_keyword_recall
+              print('✅ evaluation.metrics')
+          except Exception as e:
+              print(f'⚠️ evaluation.metrics: {e}')
+          "
+
+  # ── 配置文件验证 ────────────────────────────────────────
+  config-validate:
+    name: Config Validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Validate config.yaml
+        run: |
+          pip install pyyaml
+          python -c "
+          import yaml, sys
+          with open('config.yaml') as f:
+              cfg = yaml.safe_load(f)
+          required = ['models', 'ollama', 'lightrag', 'build', 'naive_rag', 'paths', 'evaluation', 'web']
+          missing = [k for k in required if k not in cfg]
+          if missing:
+              print(f'❌ Missing sections: {missing}')
+              sys.exit(1)
+          print('✅ config.yaml 结构完整')
+          print(f'   LLM: {cfg[\"models\"][\"llm\"]}')
+          print(f'   Embedding: {cfg[\"models\"][\"embedding\"]}')
+          "
+
+  # ── Docker 构建验证 ─────────────────────────────────────
+  docker-build:
+    name: Docker Build
+    runs-on: ubuntu-latest
+    needs: [lint, config-validate]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t academicmind:ci .

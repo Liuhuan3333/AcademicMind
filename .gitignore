@@ -1,0 +1,69 @@
+# ── Python ────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
+
+# ── 虚拟环境 ─────────────────────────────────────────────
+venv/
+.env
+.venv
+!.env.example                # 保留环境变量模板
+
+# ── 数据与模型 ───────────────────────────────────────────
+data/papers/*.pdf             # 论文PDF不宜进仓库
+data/processed/*.txt          # 处理后的文本
+*.bin
+*.gguf
+*.safetensors
+
+# ── 运行产物 ─────────────────────────────────────────────
+working_dir/
+*.graphml
+kv_store_*.json
+vdb_*.json
+build_progress.json
+build_record.json
+build_failed.json
+processing_record.json
+build_log.txt
+build_log_r1.txt
+build_log_32b.txt
+build_log_dropout.txt
+eval_log.txt
+eval_log_32b.txt
+eval_log_3b.txt
+eval_log_r1.txt
+
+# ── 结果备份（不入仓库）──────────────────────────────────
+results_qwen3b/
+results_qwen32b/
+
+# ── 评估结果 ─────────────────────────────────────────────
+eval/results/*.png
+eval/results/*.csv
+eval/results/*.json
+
+# ── IDE ──────────────────────────────────────────────────
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ── OS ───────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ── Jupyter ──────────────────────────────────────────────
+.ipynb_checkpoints/
+
+# ── 其他 ─────────────────────────────────────────────────
+*.log
+nohup.out
+
+# ── 保留目录结构 ─────────────────────────────────────────
+# 允许上传 processed 目录下的 graph_stats.json 等
+!eval/results/

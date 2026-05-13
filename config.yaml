@@ -1,0 +1,76 @@
+# ============================================================
+# AcademicMind 统一配置文件
+# 文档: 所有模块从此文件读取配置，不再硬编码
+# ============================================================
+
+# ── 模型配置 ──────────────────────────────────────────────
+# 
+# 当前服务器已安装模型（ollama list）:
+#   qwen2.5:32b                         19 GB  ← GPU空闲时主力
+#   qwen3:32b                           20 GB  ← 备选主力
+#   modelscope.cn/...Qwen2.5-7B-GGUF    4.7 GB ← GPU繁忙时降级
+#   bge-m3:latest                       1.2 GB ← Embedding（固定）
+#
+# 策略：用 gpu_guard.py 检查显存
+#   显存 < 50% → 用 32B（高质量）
+#   显存 > 50% → 自动降级到 7B（不影响他人）
+
+models:
+  # qwen2.5:32b 不降级
+  llm: "qwen2.5:32b"
+  llm_fallback: "qwen2.5:32b"
+  embedding: "bge-m3"
+  embedding_dim: 1024
+
+# ── Ollama 服务配置 ──────────────────────────────────────
+ollama:
+  host: "http://localhost:11434"
+  num_parallel: 1               # 共享环境设为1，避免抢GPU
+  max_retries: 3
+  timeout: 300                  # 单次请求超时（秒）
+
+# ── LightRAG 配置 ────────────────────────────────────────
+lightrag:
+  working_dir: "./working_dir"
+  chunk_token_size: 500            # 3B模型速度快，可以处理更大块
+  chunk_overlap_token_size: 80
+  llm_model_max_async: 1
+  embedding_batch_num: 8
+  embedding_func_max_async: 4
+
+# ── 知识图谱构建配置 ────────────────────────────────────
+build:
+  max_chunk_chars: 3000         # 更小分块，防止32B超时
+  max_retries: 3
+  timeout_seconds: 600
+  chunk_sleep: 2
+  doc_sleep: 5
+  retry_delay: 5
+
+# ── NaiveRAG 配置 ────────────────────────────────────────
+naive_rag:
+  chunk_size: 2400
+  chunk_overlap: 400
+  top_k: 5
+  embedding_batch_size: 20
+
+# ── 数据路径 ─────────────────────────────────────────────
+paths:
+  papers_dir: "data/papers"
+  processed_dir: "data/processed"
+  questions_file: "eval/questions.json"
+  results_dir: "eval/results"
+
+# ── 评估配置 ─────────────────────────────────────────────
+evaluation:
+  modes: ["naive", "local", "global", "mix"]
+  # 启用LLM-as-Judge评估（需要额外LLM调用）
+  llm_judge_enabled: false      # 共享环境先关闭，避免额外GPU负载
+  llm_judge_model: "modelscope.cn/Qwen/Qwen2.5-7B-Instruct-GGUF:latest"
+
+# ── Web界面配置 ──────────────────────────────────────────
+web:
+  host: "0.0.0.0"
+  port: 7860
+  share: false
+  title: "AcademicMind"

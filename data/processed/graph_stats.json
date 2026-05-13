@@ -1,0 +1,33 @@
+{
+  "total_nodes": 4370,
+  "total_edges": 4930,
+  "entity_types": {
+    "person": 456,
+    "event": 152,
+    "organization": 407,
+    "concept": 1201,
+    "method": 609,
+    "UNKNOWN": 485,
+    "content": 156,
+    "data": 217,
+    "category": 111,
+    "artifact": 428,
+    "location": 60,
+    "dataset": 32,
+    "task": 3,
+    "system": 1,
+    "reference": 8,
+    "resource": 1,
+    "project": 9,
+    "program": 4,
+    "grant": 2,
+    "other": 4,
+    "creature": 9,
+    "equipment": 1,
+    "naturalobject": 10,
+    "model": 1,
+    "toolkit": 1,
+    "group": 1,
+    "data_set": 1
+  }
+}

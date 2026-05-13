@@ -1,0 +1,36 @@
+# Docker build context 忽略文件
+# 和 .gitignore 类似，但针对 Docker 构建优化
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# 数据 (通过 volume 挂载)
+data/papers/
+data/processed/
+
+# 运行产物
+working_dir/
+build_progress.json
+build_record.json
+build_failed.json
+*.log
+
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# 文档
+README.md
+notebooks/
+
+# 测试
+tests/
+eval/
